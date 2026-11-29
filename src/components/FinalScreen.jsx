@@ -14,11 +14,9 @@ export default function FinalScreen() {
   const [isSending, setIsSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [countdown, setCountdown] = useState(3)
+  const [sendError, setSendError] = useState("")
 
   const messageRef = useRef(null)
-
-  const BOT_TOKEN = "7471112121:AAEyXYz0RddrBXAFKdqsEF_gkViSvv9-Pz0"
-  const CHAT_ID = "7643222418" 
 
   const proposalMessage = `Listen... ✨
 
@@ -57,24 +55,34 @@ I don’t know about the destination, but I promise... I want this beautiful jou
   const sendToTelegram = async () => {
     if (!replyText.trim() || isSending) return
     setIsSending(true)
+    setSendError("")
     const text = `💖 Letter from her: \n\n"${replyText}"`
     try {
-      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`)
-      if (res.ok) {
-        setSent(true)
-        let count = 3
-        const interval = setInterval(() => {
-          count -= 1
-          setCountdown(count)
-          if (count === 0) {
-            clearInterval(interval)
-            setSent(false)
-            setReplyText("")
-            setCountdown(3)
-          }
-        }, 1000)
-      }
-    } catch (e) { console.error(e) } finally { setIsSending(false) }
+      const res = await fetch("/api/send-letter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      })
+      if (!res.ok) throw new Error("Telegram request failed")
+
+      setSent(true)
+      let count = 3
+      const interval = setInterval(() => {
+        count -= 1
+        setCountdown(count)
+        if (count === 0) {
+          clearInterval(interval)
+          setSent(false)
+          setReplyText("")
+          setCountdown(3)
+        }
+      }, 1000)
+    } catch (error) {
+      console.error("Failed to send letter", error)
+      setSendError("Unable to send your letter right now. Please try again.")
+    } finally {
+      setIsSending(false)
+    }
   }
 
   // Confetti trigger function
@@ -165,7 +173,7 @@ I don’t know about the destination, but I promise... I want this beautiful jou
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-black/85 backdrop-blur-md">
               <motion.div initial={{ scale: 0.8, y: 50 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.8, opacity: 0 }} className="bg-[#121212] border border-white/10 w-full max-w-sm rounded-[3rem] p-8 shadow-2xl relative">
                 
-                <button onClick={() => { setShowPopup(false); setSent(false); }} className="absolute top-6 right-6 text-white/20 hover:text-white transition-colors">
+                <button onClick={() => { setShowPopup(false); setSent(false); setSendError(""); }} className="absolute top-6 right-6 text-white/20 hover:text-white transition-colors">
                   <X size={24}/>
                 </button>
 
@@ -177,7 +185,8 @@ I don’t know about the destination, but I promise... I want this beautiful jou
                     <textarea
                       rows={6}
                       value={replyText}
-                      onChange={(e) => setReplyText(e.target.value)}
+                      maxLength={4000}
+                      onChange={(e) => { setReplyText(e.target.value); setSendError(""); }}
                       placeholder="Type your reply here..."
                       className="w-full bg-white/5 border border-white/10 rounded-[2rem] p-6 text-white placeholder-pink-200/5 focus:outline-none focus:ring-1 focus:ring-pink-500/40 italic font-light resize-none mb-6 text-lg"
                     />
@@ -188,6 +197,7 @@ I don’t know about the destination, but I promise... I want this beautiful jou
                     >
                       {isSending ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <><Send size={18}/> Send Letter</>}
                     </button>
+                    {sendError && <p role="alert" className="mt-4 text-sm text-rose-300">{sendError}</p>}
                   </>
                 ) : (
                   <div className="py-12 text-center space-y-6">

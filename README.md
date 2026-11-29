@@ -22,6 +22,13 @@ A multi-screen Next.js presentation for a proposal-style interactive experience.
 
 ## Run Locally
 
+Set `TELEGRAM_BOT_TOKEN` in Vercel's project environment variables. For local
+development, add it to `.env.local` (never commit the token):
+
+```env
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+```
+
 ```bash
 npm install
 npm run dev
