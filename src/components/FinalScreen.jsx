@@ -63,7 +63,8 @@ I don’t know about the destination, but I promise... I want this beautiful jou
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
       })
-      if (!res.ok) throw new Error("Telegram request failed")
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(result.error || "Telegram request failed")
 
       setSent(true)
       let count = 3
@@ -79,7 +80,7 @@ I don’t know about the destination, but I promise... I want this beautiful jou
       }, 1000)
     } catch (error) {
       console.error("Failed to send letter", error)
-      setSendError("Unable to send your letter right now. Please try again.")
+      setSendError(error?.message || "Unable to send your letter right now. Please try again.")
     } finally {
       setIsSending(false)
     }
