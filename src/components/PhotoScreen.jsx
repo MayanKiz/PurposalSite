@@ -21,10 +21,10 @@ export default function PhotoScreen({ onNext }) {
     }, [])
 
     const photos = [
-        { id: 1, src: "/images/file_0000000033d47209a53a135ce75025dd.png" },
-        { id: 2, src: "/images/file_00000000887c7209b097b2331dc485ca.png" },
+        { id: 1, src: "/images/file_00000000803482119bb153cd918bc892.png" },
+        { id: 2, src: "/images/logo.png" },
         
-        { id: 5, src: "/images/file_00000000ca9872099c9ccb55f8904764.png" },
+        { id: 5, src: "/images/file_00000000803482119bb153cd918bc892.png" },
     ]
 
     return (
