@@ -19,21 +19,13 @@ export default function FinalScreen() {
   const messageRef = useRef(null)
 
   const proposalMessage = `Listen... ✨
-
-Ever since you came into my life, everything has truly seemed amazing. I don't know how to explain it, but your words, your little jokes...
-
-They give my heart a peace I've never felt before.
-
-Your beauty isn't just your face, it's the innocence that shines through everything you say. I have no idea how time passes with you. 
-
-You're not just my partner, you're my dearest friend, someone I never want to lose.
-
-We both know our paths may not lead to marriage, but I want to be with you every step of the way.
-
-I want every difficulty of yours to become mine, and every happiness of mine to begin with your smile.
-
-You're so precious to me... perhaps more than anyone in this world. I accept you in every form—as my best friend, my soulmate, and my everything. 
-I don’t know about the destination, but I promise... I want this beautiful journey only with you. ❤️✨`
+Ever since you came into my life, everything has felt sooo warm, sooo calm, and just pure magiccc... I don't even know how to explain it, but your voice, your random late-night talks, and your silly jokes give my heart a peace I have never felt anywhere elseee. Your beauty isn't just in your face, it’s in that pure innocence that shines through everything you sayyy. Time literally disappears whenever I'm talking to youuu......
+Last night, you said, "I need you forever. I don't want to lose you or share you." I couldn't say much back then because I was just taking it all in, but the truth is I felt every single word straight in my hearttt... Because for me, you are not just my best friend. You are my safe place, my comfort zone, and my whole hearttt. 🩵
+And one more thing... I know all of this isn't easy for you. I know religion, caste, family, all of these things stay on your mind. I'm never going to tell you to forget all that, and I will never put any pressure or heavy labels on youuu. All I truly want is for you to stay safe, stay happy, and fulfill every single dream of yours to become a Doctor one dayyy. 🩺✨
+I don't know what the future holds or where the road goes, but I promise you this... in every hard time, at every turn, I will stand right beside you with zero conditions. Every worry of yours is mine now, and every happiness of mine begins with your smileee.
+So today, without any pressure or big labels, I just want to ask you one simple thing...... Will you let me be yours? As your Santaman, your partner, your best friend, and your safe space... today, tomorrow, and foreeverrr? ♾️❤️
+You don't have to rush an answer... just hold my hand and stayyy.
+You... only you... always youuu...... 💫❤️✨`
 
   useEffect(() => {
     if (cardOpen && !typingComplete) {
@@ -153,7 +145,7 @@ I don’t know about the destination, but I promise... I want this beautiful jou
 
                 {typingComplete && (
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-8 pt-6 border-t border-white/5 flex flex-col items-center gap-4">
-                    <p className="text-pink-200/60 italic text-[13px] font-light">Will you stay by my side hamesha? ❤️</p>
+                    <p className="text-pink-200/60 italic text-[13px] font-light">Will you stay by my side Always? ❤️</p>
                     <motion.button 
                       onClick={() => { setShowPopup(true); confetti({ particleCount: 60 }); }}
                       whileTap={{ scale: 0.95 }}
