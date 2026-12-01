@@ -23,6 +23,8 @@ export default function PhotoScreen({ onNext }) {
     const photos = [
         { id: 1, src: "/images/file_00000000803482119bb153cd918bc892.png" },
         { id: 2, src: "/images/logo.png" },
+        { id: 3, src: "/images/file_00000000803482119bb153cd918bc892.png" },
+        { id: 4, src: "/images/logo.png" },
         
       
     ]
