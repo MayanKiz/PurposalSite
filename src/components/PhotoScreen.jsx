@@ -24,7 +24,7 @@ export default function PhotoScreen({ onNext }) {
         { id: 1, src: "/images/file_00000000803482119bb153cd918bc892.png" },
         { id: 2, src: "/images/logo.png" },
         
-        { id: 5, src: "/images/file_00000000803482119bb153cd918bc892.png" },
+      
     ]
 
     return (
